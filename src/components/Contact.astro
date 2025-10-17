@@ -1,0 +1,106 @@
+---
+import { Picture } from "astro:assets";
+import GitHub from "@/assets/github.png";
+import LinkedIn from "@/assets/linkedin.png"
+import Email from "@/assets/email.webp"
+import type { ContactType } from "@/types";
+
+const contactInfo: ContactType[] = [
+    {
+        name: "Github",
+        description: "Explora mis proyectos",
+        image: GitHub,
+    },
+    {
+        name: "LinkedIn",
+        description: "Contáctame profesionalmente",
+        image: LinkedIn,
+    },
+    {
+        name: "Email",
+        description: "Envíame un correo",
+        image: Email,
+    },
+];
+---
+
+<div
+    class="flex flex-col lg:flex-row justify-between gap-8 p-8 lg:p-0"
+>
+    <article class="w-full space-y-5">
+        <p class="font-title text-base md:text-xl text-white font-bold text-center">
+            Mis Redes
+        </p>
+        {
+        contactInfo.map((contact) => (
+            <article class="bg-white/15 flex justify-between items-center p-5 rounded-lg text-white cursor-pointer hover:scale-105 hover:transition-transform hover:duration-300">
+                <div class="flex items-center gap-5">
+                    <div class="bg-white p-2 rounded-2xl w-fit">
+                        <Picture
+                            src={contact.image}
+                            alt={`Logo ${contact.name}`}
+                            width={50}
+                            height={50}
+                            formats={["avif", "webp"]}
+                        />
+                    </div>
+                    <div>
+                        <p class="font-title text-lg md:text-xl font-bold">{contact.name}</p>
+                        <p class="text-sm md:text-base">{contact.description}</p>
+                    </div>
+                </div>
+                <div class="md:px-2">
+                    <span>></span>
+                </div>
+            </article>
+        ))
+    }
+    </article>
+
+    <article class="w-full space-y-3">
+        <p class="font-title text-base md:text-xl text-white font-bold text-center">
+            Envíame un mensaje
+        </p>
+        <form class="bg-white/15 p-5 md:p-10 rounded-lg space-y-5">
+            <div class="space-y-2">
+                <label for="name" class="block text-white font-semibold"
+                    >Nombre</label
+                >
+                <input
+                    type="text"
+                    id="name"
+                    placeholder="Nombre"
+                    class="w-full bg-slate-200 p-2 rounded-md"
+                />
+            </div>
+            <div class="space-y-2">
+                <label for="name" class="block text-white font-semibold"
+                    >Email</label
+                >
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Email"
+                    class="w-full bg-slate-200 p-2 rounded-md"
+                />
+            </div>
+            <div class="space-y-2">
+                <label for="message" class="block text-white font-semibold"
+                    >Mensaje</label
+                >
+                <textarea
+                    name="message"
+                    id="message"
+                    rows="4"
+                    placeholder="Mensaje"
+                    class="w-full bg-slate-200 p-2 rounded-md resize-none"
+                ></textarea>
+            </div>
+            <button
+                class="bg-secondary hover:bg-hover w-full p-2.5 rounded-lg text-gray-800 uppercase font-bold cursor-pointer"
+            >
+                Enviar mensaje
+            </button>
+        </form>
+    </article>
+</div>

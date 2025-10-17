@@ -1,0 +1,19 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import SectionContainer from "@/components/SectionContainer.astro";
+import Title from "@/components/ui/Title.astro";
+import AboutMe from "@/components/AboutMe.astro"
+import Contact from "@/components/Contact.astro";
+import "@/styles/global.css";
+---
+
+<Layout>
+    <SectionContainer>
+        <Title title="Sobre Mí" />
+        <AboutMe />
+    </SectionContainer>
+    <SectionContainer>
+        <Title title="Contáctame" />
+        <Contact />
+    </SectionContainer>
+</Layout>

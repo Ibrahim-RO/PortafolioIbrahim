@@ -1,0 +1,22 @@
+---
+    import { Picture } from "astro:assets"
+    import LogoIbrahim from "@/assets/IbrahimRO.png"
+    import { navigation } from "@/data"
+---
+
+<header class="w-full flex justify-between items-center px-10 py-5">
+    <div>
+        <Picture 
+            src={LogoIbrahim}
+            alt="Logo IbrahimRO"
+            width={120}
+            height={150}
+            formats={['avif', 'webp']}
+        />
+    </div>
+    <nav class="space-x-5 text-white">
+        {navigation.map(item => (
+            <a href={item.url}>{item.name}</a>
+        ))}
+    </nav>
+</header>

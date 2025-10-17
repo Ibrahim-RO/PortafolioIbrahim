@@ -1,0 +1,12 @@
+@import "tailwindcss";
+
+@theme {
+    --default-font-family: "Inter", sans-serif;
+    --color-primary: #0A0D1A;
+    --color-secondary: #00E5C0;
+    --color-hover: #00F5D0;
+}
+
+@utility font-title {
+    font-family: "Outfit", sans-serif;
+}

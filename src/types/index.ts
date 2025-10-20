@@ -3,3 +3,9 @@ export interface ContactType {
     description: string
     image: ImageMetadata
 }
+
+export interface ExperienceType {
+    name: string;
+    date: string;
+    description: string;
+}

@@ -1,0 +1,15 @@
+---
+import { experiences } from "@/data/experience";
+---
+
+<div class="space-y-5 p-8 lg:p-0">
+    {
+        experiences.map((experience) => (
+            <article class="space-y-2">
+                <h2 class="text-secondary text-base md:text-2xl font-bold">{experience.name}</h2>
+                <p class="text-sm">Duración: {experience.date}</p>
+                <p class="text-sm md:text-base">{experience.description}</p>
+            </article>
+        ))
+    }
+</div>

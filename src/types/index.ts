@@ -9,3 +9,12 @@ export interface ExperienceType {
     date: string;
     description: string;
 }
+
+export interface ProjectType {
+    title: string;
+    description: string;
+    image: string;
+    github?: string;
+    preview?: string;
+    technologies: never[];
+}

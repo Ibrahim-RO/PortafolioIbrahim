@@ -3,11 +3,11 @@ import Layout from "@/layouts/Layout.astro";
 import SectionContainer from "@/components/SectionContainer.astro";
 import Title from "@/components/ui/Title.astro";
 import AboutMe from "@/components/AboutMe.astro";
-import Projects from "@/components/Projects.astro";
 import Contact from "@/components/Contact.astro";
 import "@/styles/global.css";
 import Experience from "@/components/Experience.astro";
 import Stack from "@/components/stack/Stack";
+import Projects from "@/components/projects/Projects";
 ---
 
 <Layout>
@@ -25,7 +25,7 @@ import Stack from "@/components/stack/Stack";
     </SectionContainer>
     <SectionContainer>
         <Title title="Mis Proyectos" />
-        <Projects />
+        <Projects client:load />
     </SectionContainer>
     <SectionContainer>
         <Title title="Contáctame" />

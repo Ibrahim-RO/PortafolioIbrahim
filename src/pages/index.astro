@@ -7,12 +7,17 @@ import Projects from "@/components/Projects.astro";
 import Contact from "@/components/Contact.astro";
 import "@/styles/global.css";
 import Experience from "@/components/Experience.astro";
+import Stack from "@/components/stack/Stack";
 ---
 
 <Layout>
     <SectionContainer>
         <Title title="Sobre Mí" />
         <AboutMe />
+    </SectionContainer>
+    <SectionContainer>
+        <Title title="Tecnologías con las que trabajo" />
+        <Stack client:load />
     </SectionContainer>
     <SectionContainer>
         <Title title="Mi Experiencia" />

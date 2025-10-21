@@ -5,20 +5,17 @@ import { MdEmail } from "react-icons/md";
 export const contact = [
     {
         href: "#",
-        Icon: FaLinkedinIn,
-        color: "#0A66C2",
+        Icon: FaLinkedinIn,        
         name: "LinkedIn",
     },
     {
         href: "#",
-        Icon: FaGithub,
-        color: "#171515",
+        Icon: FaGithub,        
         name: "GitHub",
     },
     {
         href: "#",
         Icon: MdEmail,
-        color: "#EA4335",
         name: "Email",
     },
 ]

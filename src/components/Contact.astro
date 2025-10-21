@@ -2,6 +2,7 @@
 import { Picture } from "astro:assets";
 import GitHub from "@/assets/github.png";
 import LinkedIn from "@/assets/linkedin.png"
+import { IoMdSend } from "react-icons/io";
 import Email from "@/assets/email.webp"
 import type { ContactType } from "@/types";
 
@@ -24,9 +25,7 @@ const contactInfo: ContactType[] = [
 ];
 ---
 
-<div
-    class="flex flex-col lg:flex-row justify-between gap-8 p-8 lg:p-0"
->
+<div class="flex flex-col lg:flex-row justify-between gap-8 p-8 lg:p-0">
     <article class="w-full space-y-5">
         <p class="font-title text-base md:text-xl text-white font-bold text-center">
             Mis Redes
@@ -63,42 +62,37 @@ const contactInfo: ContactType[] = [
         </p>
         <form class="bg-white/15 p-5 md:p-10 rounded-lg space-y-5">
             <div class="space-y-2">
-                <label for="name" class="block text-white font-semibold"
-                    >Nombre</label
-                >
+                <label for="name" class="block text-white font-semibold">Nombre</label>
                 <input
                     type="text"
                     id="name"
                     placeholder="Nombre"
-                    class="w-full bg-slate-200 p-2 rounded-md"
+                    class="w-full bg-white/20 px-3 py-2 rounded-md outline-0"
                 />
             </div>
             <div class="space-y-2">
-                <label for="name" class="block text-white font-semibold"
-                    >Email</label
-                >
+                <label for="name" class="block text-white font-semibold">Email</label>
                 <input
                     type="email"
                     id="email"
                     placeholder="Email"
-                    class="w-full bg-slate-200 p-2 rounded-md"
+                    class="w-full bg-white/20 px-3 py-2 rounded-md outline-0"
                 />
             </div>
             <div class="space-y-2">
-                <label for="message" class="block text-white font-semibold"
-                    >Mensaje</label
-                >
+                <label for="message" class="block text-white font-semibold">Mensaje</label>
                 <textarea
                     name="message"
                     id="message"
                     rows="4"
                     placeholder="Mensaje"
-                    class="w-full bg-slate-200 p-2 rounded-md resize-none"
+                    class="w-full bg-white/20 px-3 py-2 rounded-md outline-0 resize-none"
                 ></textarea>
             </div>
             <button
-                class="bg-secondary hover:bg-hover hover:shadow-[0_0_4px_#00E5C0,0_0_8px_#00E5C0] w-full p-2.5 rounded-lg text-gray-800 uppercase font-bold cursor-pointer"
+                class="bg-secondary hover:bg-hover hover:shadow-[0_0_4px_#00E5C0,0_0_8px_#00E5C0] w-full p-2.5 rounded-lg text-gray-800 uppercase font-bold cursor-pointer flex justify-center items-center gap-3"
             >
+                <IoMdSend />
                 Enviar mensaje
             </button>
         </form>

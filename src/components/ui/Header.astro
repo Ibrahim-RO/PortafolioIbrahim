@@ -1,22 +1,71 @@
 ---
-    import { Picture } from "astro:assets"
-    import LogoIbrahim from "@/assets/IbrahimRO.png"
-    import { navigation } from "@/data"
+import { Picture } from "astro:assets";
+import LogoIbrahim from "@/assets/IbrahimRO.png";
+import { navigation } from "@/data";
 ---
 
-<header class="w-full flex justify-between items-center px-10 py-5">
-    <div>
-        <Picture 
-            src={LogoIbrahim}
-            alt="Logo IbrahimRO"
-            width={120}
-            height={150}
-            formats={['avif', 'webp']}
-        />
+<header
+    class="w-full h-20 fixed top-0 z-50 backdrop-blur-lg bg-black/30 border-b border-white/10 shadow-[0_0_10px_rgba(0,229,192,0.1)]"
+>
+    <div class="max-w-7xl mx-auto h-full flex justify-between items-center px-6 md:px-10 py-6">
+        <a href="/" class="flex items-center gap-3 group">
+            <Picture
+                src={LogoIbrahim}
+                alt="Logo IbrahimRO"
+                width={50}
+                height={50}
+                formats={["avif", "webp"]}
+                class="transition-transform duration-300 group-hover:scale-110"
+            />
+            <span
+                class="text-lg font-semibold tracking-wide text-white group-hover:text-[#00E5C0] transition-colors duration-300"
+            >
+                IbrahimRO
+            </span>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-8 text-white font-medium">
+            {
+                navigation.map(({ name, url }) => (
+                    <a
+                        href={url}
+                        class="relative transition-all duration-300 hover:text-[#00E5C0] after:content-[''] after:absolute after:-bottom-1 after:left-0 after:w-0 after:h-[2px] after:bg-[#00E5C0] hover:after:w-full after:transition-all after:duration-300"
+                    >
+                        {name}
+                    </a>
+                ))
+            }
+        </nav>
+
+        <button
+            id="menu-btn"
+            class="md:hidden text-[#00E5C0] text-3xl focus:outline-none hover:scale-110 transition-transform"
+        >
+            ☰
+        </button>
     </div>
-    <nav class="space-x-5 text-white">
-        {navigation.map(item => (
-            <a href={item.url}>{item.name}</a>
-        ))}
-    </nav>
+
+    <div
+        id="mobile-menu"
+        class="hidden flex-col items-center gap-6 bg-black/90 text-white py-8 md:hidden border-t border-[#00E5C0]/20"
+    >
+        {
+            navigation.map(({ name, url }) => (
+                <a
+                    href={url}
+                    class="text-lg transition-colors hover:text-[#00E5C0]"
+                >
+                    {name}
+                </a>
+            ))
+        }
+    </div>
+
+    <script>
+        const btn = document.getElementById("menu-btn");
+        const menu = document.getElementById("mobile-menu");
+        btn?.addEventListener("click", () => {
+            menu?.classList.toggle("hidden");
+        });
+    </script>
 </header>

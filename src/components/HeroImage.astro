@@ -1,0 +1,77 @@
+---
+import { Picture } from "astro:assets";
+import LogoIbrahim from "@/assets/IbrahimRO.png";
+import { contact } from "@/data/contact";
+---
+
+<section
+    class="min-h-dvh flex flex-col-reverse lg:flex-row justify-center items-center gap-15 lg:gap-10 p-10 lg:py-20 bg-gradient-to-br from-[#0A0F0F] via-[#0B1414] to-[#0E1A1A] rounded-3xl shadow-[0_0_20px_rgba(0,229,192,0.15)]"
+>
+    <div class="w-full flex justify-center">
+        <Picture
+            src={LogoIbrahim}
+            alt="Logo IbrahimRO"
+            width={300}
+            height={300}
+            formats={["avif", "webp"]}
+        />
+    </div>
+
+    <div class="w-full flex flex-col text-center lg:text-left space-y-10">
+        <div class="space-y-3">
+            <h1 class="text-3xl md:text-5xl font-title font-bold text-white">
+                Hola, soy <span class="text-secondary">Ibrahim</span>
+            </h1>
+            <h2
+                class="text-2xl md:text-4xl text-secondary font-title font-semibold uppercase tracking-wide"
+            >
+                Desarrollador de Software
+            </h2>
+            <p
+                class="text-base md:text-lg text-gray-300 leading-relaxed lg:max-w-md"
+            >
+                Transformando ideas en realidad a través de código limpio,
+                escalable y soluciones innovadoras.
+            </p>
+        </div>
+
+        <div class="space-y-4">
+            <p class="text-base md:text-lg font-semibold text-gray-200">
+                Contáctame en:
+            </p>
+            <div
+                class="flex items-center justify-center lg:justify-start gap-6"
+            >
+                {
+                    contact.map(({ href, name, Icon, color }) => (
+                        <a
+                            href={href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={name}
+                            class="group relative flex items-center justify-center w-12 h-12 rounded-2xl border border-[#00E5C0]/50 text-[#00E5C0] shadow-[0_0_8px_rgba(0,229,192,0.5)] transition-all duration-300 hover:scale-110 hover:shadow-[0_0_25px_rgba(0,229,192,0.7)] bg-black/30 backdrop-blur-sm"
+                        >
+                            <span class="text-2xl transition-colors duration-300 group-hover:text-white">
+                                <Icon />
+                            </span>
+
+                            <span
+                                class="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 blur-md transition-opacity duration-300"
+                                style={{ backgroundColor: color }}
+                            />
+                        </a>
+                    ))
+                }
+            </div>
+        </div>
+
+        <div>
+            <a
+                href="#"
+                class="inline-block w-full sm:w-72 text-center rounded-2xl px-6 py-3 text-white font-medium border border-[#00E5C0]/60 bg-gradient-to-r from-[#00E5C0]/10 to-transparent shadow-[0_0_10px_rgba(0,229,192,0.3)] hover:shadow-[0_0_25px_rgba(0,229,192,0.6)] hover:scale-105 transition-all duration-300"
+            >
+                Descargar CV
+            </a>
+        </div>
+    </div>
+</section>

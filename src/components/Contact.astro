@@ -33,7 +33,7 @@ const contactInfo: ContactType[] = [
         </p>
         {
         contactInfo.map((contact) => (
-            <article class="bg-white/15 flex justify-between items-center p-5 rounded-lg text-white cursor-pointer hover:scale-105 hover:transition-transform hover:duration-300">
+            <article class="bg-white/15 flex justify-between items-center p-5 rounded-lg text-white cursor-pointer hover:scale-105 hover:transition-transform hover:duration-300 hover:shadow-[0_0_10px_#00E5C0,0_0_15px_#00E5C0]">
                 <div class="flex items-center gap-5">
                     <div class="bg-white p-2 rounded-2xl w-fit">
                         <Picture
@@ -97,7 +97,7 @@ const contactInfo: ContactType[] = [
                 ></textarea>
             </div>
             <button
-                class="bg-secondary hover:bg-hover w-full p-2.5 rounded-lg text-gray-800 uppercase font-bold cursor-pointer"
+                class="bg-secondary hover:bg-hover hover:shadow-[0_0_4px_#00E5C0,0_0_8px_#00E5C0] w-full p-2.5 rounded-lg text-gray-800 uppercase font-bold cursor-pointer"
             >
                 Enviar mensaje
             </button>

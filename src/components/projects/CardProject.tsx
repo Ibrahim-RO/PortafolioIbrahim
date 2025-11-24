@@ -8,10 +8,25 @@ export default function CardProject({ data }: { data: ProjectType[] }) {
             {data.map(project => (
                 <article key={project.title} className="bg-white/15 rounded-xl">
                     <div>
-                        <img src="" alt="" />
+                        <img 
+                            src={project.image} 
+                            alt={project.title} 
+                            className=' '
+                        />
                     </div>
                     <div className="p-8 space-y-5">
-                        <h3>{project.title}</h3>
+                        <div className='flex flex-wrap justify-center items-center gap-4'>
+                            {project.technologies.map(item => {
+                                const Icon = item.icon
+                                return (
+                                    <div className='w-fit flex justify-center items-center gap-2 rounded-full px-3 py-1.5 shadow-[0_0_2px_#00E5C0,0_0_4px_#00E5C0] '>
+                                        <Icon className="size-4" />
+                                        <p className='text-sm md:text-base'>{item.name}</p>
+                                    </div>
+                                )
+                            })}
+                        </div>
+                        <h3 className='text-2xl font-bold text-center font-title'>{project.title}</h3>
                         <p>{project.description}</p>
 
                         {project.github && (
@@ -24,14 +39,16 @@ export default function CardProject({ data }: { data: ProjectType[] }) {
                                     <FaGithub />
                                     GitHub
                                 </a>
-                                <a
-                                    href="#"
-                                    target="_blank"
-                                    className="w-full flex justify-center items-center gap-2 rounded-2xl px-3 py-1.5 shadow-[0_0_2px_#00E5C0,0_0_4px_#00E5C0] cursor-pointer hover:scale-105 hover:transition-transform hover:shadow-[0_0_10px_#00E5C0,0_0_15px_#00E5C0] text-center"
-                                >
-                                    <RxExternalLink />
-                                    Visitar
-                                </a>
+                                {project.preview && (
+                                    <a
+                                        href="#"
+                                        target="_blank"
+                                        className="w-full flex justify-center items-center gap-2 rounded-2xl px-3 py-1.5 shadow-[0_0_2px_#00E5C0,0_0_4px_#00E5C0] cursor-pointer hover:scale-105 hover:transition-transform hover:shadow-[0_0_10px_#00E5C0,0_0_15px_#00E5C0] text-center"
+                                    >
+                                        <RxExternalLink />
+                                        Visitar
+                                    </a>
+                                )}
                             </div>
                         )}
                     </div>
